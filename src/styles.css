@@ -1,0 +1,231 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-sand: var(--sand);
+  --color-charcoal: var(--charcoal);
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Beige / Black / White luxury palette */
+  --background: oklch(0.985 0.005 80);          /* warm white */
+  --foreground: oklch(0.18 0.008 60);           /* near-black */
+  --card: oklch(0.97 0.008 80);
+  --card-foreground: oklch(0.18 0.008 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.008 60);
+
+  --primary: oklch(0.18 0.008 60);              /* black */
+  --primary-foreground: oklch(0.985 0.005 80);
+
+  --secondary: oklch(0.92 0.018 80);            /* warm beige */
+  --secondary-foreground: oklch(0.18 0.008 60);
+
+  --muted: oklch(0.94 0.012 80);
+  --muted-foreground: oklch(0.45 0.015 60);
+
+  --accent: oklch(0.78 0.06 70);                /* tan/gold accent */
+  --accent-foreground: oklch(0.18 0.008 60);
+
+  --destructive: oklch(0.55 0.18 27);
+  --destructive-foreground: oklch(0.985 0.005 80);
+
+  --border: oklch(0.88 0.015 75);
+  --input: oklch(0.9 0.012 75);
+  --ring: oklch(0.55 0.04 70);
+
+  --gold: oklch(0.72 0.09 75);
+  --sand: oklch(0.88 0.025 80);
+  --charcoal: oklch(0.22 0.008 60);
+
+  --gradient-luxe: linear-gradient(135deg, oklch(0.92 0.018 80), oklch(0.78 0.06 70));
+  --gradient-dark: linear-gradient(180deg, oklch(0.22 0.008 60), oklch(0.14 0.006 60));
+  --shadow-elegant: 0 30px 80px -30px oklch(0.18 0.008 60 / 0.25);
+  --shadow-soft: 0 10px 40px -20px oklch(0.18 0.008 60 / 0.15);
+}
+
+.dark {
+  --background: oklch(0.14 0.006 60);
+  --foreground: oklch(0.96 0.005 80);
+  --card: oklch(0.18 0.008 60);
+  --card-foreground: oklch(0.96 0.005 80);
+  --popover: oklch(0.18 0.008 60);
+  --popover-foreground: oklch(0.96 0.005 80);
+  --primary: oklch(0.96 0.005 80);
+  --primary-foreground: oklch(0.18 0.008 60);
+  --secondary: oklch(0.24 0.01 60);
+  --secondary-foreground: oklch(0.96 0.005 80);
+  --muted: oklch(0.24 0.01 60);
+  --muted-foreground: oklch(0.7 0.02 70);
+  --accent: oklch(0.72 0.09 75);
+  --accent-foreground: oklch(0.14 0.006 60);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.72 0.09 75);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--color-muted-foreground);
+  }
+  .container-luxe {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .container-luxe { padding-inline: 3rem; }
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .bg-gradient-luxe { background-image: var(--gradient-luxe); }
+  .bg-gradient-dark { background-image: var(--gradient-dark); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+
+  .hover-lift {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s;
+  }
+  .hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .img-zoom { overflow: hidden; }
+  .img-zoom img {
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .img-zoom:hover img { transform: scale(1.06); }
+
+  .reveal {
+    animation: reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .reveal-delay-1 { animation-delay: 0.1s; }
+  .reveal-delay-2 { animation-delay: 0.25s; }
+  .reveal-delay-3 { animation-delay: 0.4s; }
+
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .marquee {
+    animation: marquee 40s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s ease;
+  }
+  .link-underline:hover { background-size: 100% 1px; }
+
+  /* Scroll-triggered reveal */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Floating accent for ornamental motifs */
+  .float-slow {
+    animation: float-slow 7s ease-in-out infinite;
+  }
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+  }
+
+  /* Subtle gold shimmer for accents */
+  .shimmer {
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      color-mix(in oklch, var(--color-accent) 35%, transparent) 50%,
+      transparent 70%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3.5s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Decorative jaali divider */
+  .jaali-divider {
+    height: 1px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--color-border) 0,
+      var(--color-border) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+  }
+}
+
