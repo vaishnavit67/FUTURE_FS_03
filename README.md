@@ -109,11 +109,8 @@ The project currently includes:
 
 ## Demo
 
-A demo video of the website is available inside the `demo/` folder.
-
-```bash
-/demo/UrbanNest Interiors — Luxury Interior Designers.mp4
-```
+A demo video of the website can be viewed with the following link:
+https://drive.google.com/file/d/1FeyquvF21Km_NEi3Ot53TJ8fN3BLewds/view?usp=sharing
 
 ---
 
